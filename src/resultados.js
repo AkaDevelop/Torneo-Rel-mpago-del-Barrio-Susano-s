@@ -37,3 +37,18 @@ function validarPartido(partido) {
     }
     return true;
 }
+
+function barraDeGoles(goles) {
+    let marcador = ""
+    for (let i = 0; i < goles; i++) {
+        marcador += "●"
+    }
+    return marcador 
+}
+
+module.exports = {
+    tipoResultado,
+    describirPartido,
+    validarPartido,
+    barraDeGoles
+};
