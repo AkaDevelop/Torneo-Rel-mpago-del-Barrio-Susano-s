@@ -1,5 +1,3 @@
-const { nombresEquipos, partidos, goleadores } = require("../datos.js");
-
 //paso 1 crearEquipo(nombre)
 function crearEquipo(nombre) {
     return {

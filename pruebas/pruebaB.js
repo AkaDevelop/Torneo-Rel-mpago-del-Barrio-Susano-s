@@ -1,4 +1,5 @@
-const { crearEquipo, crearTabla, buscarEquipo, registrarPartido, actualizarPuntos } = require("../src/equipos");
+import { crearEquipo, crearTabla, buscarEquipo, registrarPartido, actualizarPuntos } from "../src/equipos.js";
+//Se soluciona el problema de dependencias requiere jamas se mezcla con ES MODULE....
 
 let equipoCreado = crearEquipo("Tigres"); //Linea necesaria para varias funciones, factorizacion leve.
 
@@ -16,7 +17,7 @@ equipoCreado.pg = 3       //Se agrega la prueba faltante.
 equipoCreado.pe = 1       // Se modifican los valores que necesita actualizar puntos.
 equipoCreado.gf = 30      // Para no hacer la prueba con valores nulos.
 equipoCreado.gc = 15
-actualizarPuntos(equipoCreado) 
+actualizarPuntos(equipoCreado)
 console.log(JSON.stringify(equipoCreado));
 
 console.log("--- buscarEquipo ---");

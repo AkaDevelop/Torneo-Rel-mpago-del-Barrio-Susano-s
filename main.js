@@ -1,4 +1,9 @@
 import {
+    crearEquipo,
+    crearTabla,
+    buscarEquipo,
+    actualizarPuntos,
+    registrarPartido
 
 } from "./src/equipos.js";
 
@@ -66,7 +71,7 @@ while (true) {
 
     while (true) {
 
-        opMotorLogico = Number(prompts("Ingrese numero de opcion deseada "))
+        opMotorLogico = Number(prompts("Ingrese numero de opcion deseada: "))
 
         if (opMotorLogico < 0 || opMotorLogico > 15 || !Number.isInteger(opMotorLogico)) {
             console.log("opcion inexistente")
@@ -130,15 +135,61 @@ while (true) {
         continue
     }
     else if (opMotorLogico == 5) {
+        //Crear equipo
+        const nombreEquipo = prompts("Ingrese el nombre del equipo que desea crear: ") //Se agrega una entrada.
+        console.log("||--- Equipo creado ---||");
+        console.table(crearEquipo(nombreEquipo));
+
+        //Crear tabla
+        console.log("||--- Tabla creada ---||");
+        const tabla = crearTabla([nombreEquipo, "Leones", "Pumas"]); //Ejemplo usando el equipo creado.
+        console.table({ "Total de equipos": tabla.length });
+        console.table(tabla);
         continue
     }
     else if (opMotorLogico == 6) {
+        const nombreEquipo = prompts("Ingrese el nombre del equipo que desea buscar: ")
+        console.log("||--- Equipo buscado ---||");
+        const tabla = crearTabla(["Tigres", "Leones", "Pumas"]);
+        console.table(buscarEquipo(tabla, nombreEquipo));
         continue
     }
     else if (opMotorLogico == 7) {
+        console.log("||--- Registros de los partidos ---||");
+        const tabla = crearTabla(["Tigres", "Leones", "Pumas"]);
+        registrarPartido(tabla, { local: "Tigres", visitante: "Leones", golesLocal: 3, golesVisitante: 1 });
+        registrarPartido(tabla, { local: "Pumas", visitante: "Tigres", golesLocal: 2, golesVisitante: 2 });
+        registrarPartido(tabla, { local: "Leones", visitante: "Pumas", golesLocal: 0, golesVisitante: 1 });
+        for (const nombre of ["Tigres", "Leones", "Pumas"]) {
+            const e = buscarEquipo(tabla, nombre);
+            console.table({
+                Equipo: e.nombre,
+                PJ: e.pj,
+                G: e.pg,
+                E: e.pe,
+                P: e.pp,
+                GF: e.gf,
+                GC: e.gc,
+                DG: e.dg,
+                PTS: e.pts
+            });
+        }
         continue
     }
     else if (opMotorLogico == 8) {
+        let equipoCreado = crearEquipo("Huila")
+        console.log("||--- Estadísticas actualizadas ---||");
+        equipoCreado.pg = 3       //Se agrega la prueba faltante.
+        equipoCreado.pe = 1       // Se modifican los valores que necesita actualizar puntos.
+        equipoCreado.gf = 30      // Para no hacer la prueba con valores nulos.
+        equipoCreado.gc = 15
+
+        //Antes
+        console.table(equipoCreado)
+        actualizarPuntos(equipoCreado)
+
+        //Después
+        console.table(equipoCreado);
         continue
     }
     else if (opMotorLogico == 9) {
