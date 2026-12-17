@@ -213,7 +213,7 @@ Para cumplir con los objetivos de aprendizaje, se establecieron las siguientes r
 |---|---|
 | Alejandro Bedoya Cuervo | resultados.js |
 | Paola Andrea García Tangarife | Líder del equipo - equipos.js|
-| Juan Daniel Cuartas Jiménez | Github workspace manager & tester |
+| Juan Daniel Cuartas Jiménez | Github workspace manager and tester, main.js|
 | Santiago Alzate | reportes.js |
 
 
