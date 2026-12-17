@@ -114,7 +114,8 @@ while (true) {
         console.log("")
         console.log("||--- Descripción por partido ---||");
         for (let partido of partidos) {
-            console.log(describirPartido(partido))
+            console.log("")
+            console.log("- ",describirPartido(partido))
         }
         continue
     }
