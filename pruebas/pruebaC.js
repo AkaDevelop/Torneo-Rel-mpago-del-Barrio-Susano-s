@@ -1,4 +1,11 @@
-const { ordenarTabla, formatearTabla, nombresInvictos, totalGoles, goleadorDelTorneo, goleadoresDeEquipo } = require("../src/reportes");
+import {
+  ordenarTabla,
+  formatearTabla,
+  nombresInvictos,
+  totalGoles,
+  goleadorDelTorneo,
+  goleadoresDeEquipo
+} from "../src/reportes.js"; 
 
 const tablaDePrueba = [
   { nombre: "Tigres", pj: 3, pg: 1, pe: 1, pp: 1, gf: 4, gc: 4, dg: 0, pts: 4 },
