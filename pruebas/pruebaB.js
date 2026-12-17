@@ -1,12 +1,23 @@
-const { crearEquipo, crearTabla, buscarEquipo, registrarPartido } = require("../src/equipos");
+const { crearEquipo, crearTabla, buscarEquipo, registrarPartido, actualizarPuntos } = require("../src/equipos");
+
+let equipoCreado = crearEquipo("Tigres"); //Linea necesaria para varias funciones, factorizacion leve.
 
 console.log("--- crearEquipo ---");
-console.log(JSON.stringify(crearEquipo("Tigres")));
+console.log(JSON.stringify(equipoCreado)); //Se modifica esta linea para poder ejecutar la prueba.
 
 console.log("--- crearTabla ---");
 const tabla = crearTabla(["Tigres", "Leones", "Pumas"]);
 console.log(tabla.length);
-console.log(tabla[2].nombre);
+console.log(tabla[2]); //Pide devolver el objeto completo no solo el nombre.
+
+
+console.log("--- actualizarPuntos ---");
+equipoCreado.pg = 3       //Se agrega la prueba faltante.
+equipoCreado.pe = 1       // Se modifican los valores que necesita actualizar puntos.
+equipoCreado.gf = 30      // Para no hacer la prueba con valores nulos.
+equipoCreado.gc = 15
+actualizarPuntos(equipoCreado) 
+console.log(JSON.stringify(equipoCreado));
 
 console.log("--- buscarEquipo ---");
 console.log(buscarEquipo(tabla, "Leones").nombre);
