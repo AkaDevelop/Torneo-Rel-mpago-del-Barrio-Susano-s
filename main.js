@@ -7,10 +7,15 @@ import {
 } from "./src/reportes.js"
 
 import {
+    tipoResultado,
+    describirPartido,
+    validarPartido,
+    barraDeGoles
+
 } from "./src/resultados.js"
 
-import promptSync from 'prompt-sync';   
-export const prompts = promptSync(); 
+import promptSync from 'prompt-sync';
+export const prompts = promptSync();
 
 while (true) {
     console.log("Seleccione una de las opciones: ")
@@ -67,16 +72,84 @@ while (true) {
 
 
     if (opMotorLogico == 1) {
+        console.log("||--- Tipo de resultado ---||");
+
+        console.table({ "Tipo": tipoResultado(2, 0), "Resultado": "2 - 0" });
+        console.table({ "Tipo": tipoResultado(1, 3), "Resultado": "1 - 3" });
+        console.table({ "Tipo": tipoResultado(2, 2), "Resultado": "2 - 2" });
         continue
     }
 
     else if (opMotorLogico == 2) {
+        console.log("||--- Descripción por partido ---||");
+
+        console.log(describirPartido({
+            local: "Tigres",
+            visitante: "Leones",
+            golesLocal: 2,
+            golesVisitante: 0
+        }));
+
+        console.log(describirPartido({
+            local: "Tigres",
+            visitante: "Leones",
+            golesLocal: 1,
+            golesVisitante: 4
+        }));
+
+        console.log(describirPartido({
+            local: "Tigres",
+            visitante: "Leones",
+            golesLocal: 3,
+            golesVisitante: 3
+        }));
+
         continue
     }
     else if (opMotorLogico == 3) {
+        console.log("||--- Validación por partido ---||");
+        const pruebasValidacion = [
+            {
+                local: "Tigres",
+                visitante: "Leones",
+                golesLocal: 2,
+                golesVisitante: 1
+            },
+            {
+                local: "Tigres",
+                visitante: "Tigres",
+                golesLocal: 1,
+                golesVisitante: 0
+            },
+            {
+                local: "Tigres",
+                visitante: "Leones",
+                golesLocal: "2",
+                golesVisitante: 1
+            },
+            {
+                local: "Tigres",
+                visitante: "Leones",
+                golesLocal: 0,
+                golesVisitante: -3
+            }
+        ];
+        for (const partido of pruebasValidacion) {
+            try {
+                validarPartido(partido);
+                console.log("Válido");
+            } catch (error) {
+                console.log(`Inválido: ${error.message}`);
+            }
+        }
         continue
     }
     else if (opMotorLogico == 4) {
+        console.log("||--- Barra de goles ---||");
+
+        console.table({ Marcador: barraDeGoles(5) });
+        console.table({ Marcador: barraDeGoles(1) });
+        console.table({ Marcador: barraDeGoles(0) });
         continue
     }
     else if (opMotorLogico == 5) {
