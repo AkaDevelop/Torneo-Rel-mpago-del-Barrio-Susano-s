@@ -207,7 +207,7 @@ Para cumplir con los objetivos de aprendizaje, se establecieron las siguientes r
 
 ## 👥 Integrantes del equipo
 
-EQUIPO: SUSANOO
+*EQUIPO - SUSANOO*
 
 | Integrante | Responsabilidad |
 |---|---|
