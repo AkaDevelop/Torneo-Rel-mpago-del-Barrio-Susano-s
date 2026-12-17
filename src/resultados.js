@@ -11,7 +11,6 @@ function tipoResultado(golesLocales, golesVisitantes) {
 function describirPartido(partido) {
     const resultado = tipoResultado(partido.golesLocal, partido.golesVisitante);
     const descripcion = `${partido.local} ${partido.golesLocal} - ${partido.golesVisitante} ${partido.visitante}`;
-
     let detalle;
     if (resultado === "local") {
         detalle = `${partido.local} gana`;
@@ -21,4 +20,20 @@ function describirPartido(partido) {
         detalle = "empate";
     }
     return `${descripcion} → ${detalle}`;
+}
+
+function validarPartido(partido) {
+    if (partido.local === partido.visitante) {
+        throw new Error("Los equipos deben ser diferentes.");
+    }
+    if (
+        !Number.isInteger(partido.golesLocal) ||
+        !Number.isInteger(partido.golesVisitante)
+    ) {
+        throw new Error("Los goles deben ser números enteros.");
+    }
+    if (partido.golesLocal < 0 || partido.golesVisitante < 0) {
+        throw new Error("Los goles no pueden ser negativos.");
+    }
+    return true;
 }
