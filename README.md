@@ -207,6 +207,8 @@ Para cumplir con los objetivos de aprendizaje, se establecieron las siguientes r
 
 ## 👥 Integrantes del equipo
 
+EQUIPO: SUSANOO
+
 | Integrante | Responsabilidad |
 |---|---|
 | Alejandro Bedoya Cuervo | resultados.js |
